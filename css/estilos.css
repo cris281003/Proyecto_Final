@@ -1,0 +1,582 @@
+/* General */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --color-principal: #0b5ed7;
+    --color-secundario: #dceeff;
+    --color-fondo: #f5f9ff;
+    --color-texto: #263238;
+    --color-blanco: #ffffff;
+    --color-detalle: #65a9e8;
+    --max-width: 1140px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-blanco);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h2 {
+    color: var(--color-principal);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+p {
+    margin-top: 0;
+}
+
+
+/* Contenedor */
+
+.contenedor {
+    width: 90%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+
+/* Encabezado */
+
+.header {
+    background-color: var(--color-blanco);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    position: relative;
+    z-index: 10;
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 80px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-principal);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.menu {
+    display: none;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 25px;
+}
+
+.menu a {
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: var(--color-detalle);
+}
+
+
+/* Botón hamburguesa */
+
+.hamburguesa {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+}
+
+.hamburguesa span {
+    width: 27px;
+    height: 3px;
+    background-color: var(--color-principal);
+    border-radius: 5px;
+}
+
+
+/* Menú móvil*/
+
+.menu.abierto {
+    display: block;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-blanco);
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.10);
+}
+
+.menu.abierto ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* Botones */
+
+.boton {
+    display: inline-block;
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.boton:hover {
+    background-color: #084298;
+}
+
+
+/* Portada */
+
+.portada {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    background-color: var(--color-fondo);
+}
+
+.portada h1 {
+    color: var(--color-principal);
+    font-size: 36px;
+}
+
+.portada p {
+    font-size: 17px;
+}
+
+.portada img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+
+/* Secciones generales */
+
+.problematica,
+.galeria,
+.invitacion,
+.presentacion-nosotros,
+.historia,
+.mision-vision,
+.objetivos,
+.logros,
+.presentacion-servicios,
+.formas-ayudar,
+.presentacion-contacto,
+.formulario-contacto,
+.preguntas-frecuentes,
+.gracias {
+    padding-top: 45px;
+    padding-bottom: 45px;
+}
+
+.problematica,
+.historia,
+.objetivos,
+.presentacion-servicios,
+.presentacion-contacto {
+    text-align: center;
+}
+
+.invitacion {
+    text-align: center;
+    background-color: var(--color-secundario);
+    padding: 50px 20px;
+}
+
+.invitacion h2 {
+    margin-top: 0;
+}
+
+
+/* Carrusel */
+
+.carrusel {
+    position: relative;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.carrusel-item {
+    display: none;
+    text-align: center;
+}
+
+.carrusel-item.activo {
+    display: block;
+}
+
+.carrusel-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.carrusel-item p {
+    margin-top: 15px;
+}
+
+.carrusel-anterior,
+.carrusel-siguiente {
+    position: absolute;
+    top: 40%;
+    background-color: var(--color-principal);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.carrusel-anterior {
+    left: 10px;
+}
+
+.carrusel-siguiente {
+    right: 10px;
+}
+
+
+/* Misión y visión */
+
+.mision-vision {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mision,
+.vision {
+    background-color: var(--color-fondo);
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid var(--color-principal);
+}
+
+.mision h2,
+.vision h2 {
+    text-align: left;
+}
+
+
+/* Objetivos */
+
+.objetivos ul {
+    display: inline-block;
+    text-align: left;
+    padding-left: 25px;
+}
+
+
+/* Tarjetas */
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.tarjeta {
+    width: 100%;
+    background-color: var(--color-blanco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.tarjeta h3 {
+    color: var(--color-principal);
+    padding: 0 18px;
+}
+
+.tarjeta p {
+    padding: 0 18px;
+}
+
+.tarjeta .boton {
+    margin: 0 18px 20px;
+}
+
+
+/* Formulario */
+
+.formulario-contacto {
+    max-width: 750px;
+}
+
+.formulario {
+    background-color: var(--color-fondo);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.campo label {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b8c8d8;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.formulario button {
+    width: 100%;
+}
+
+
+/* Preguntas frecuentes */
+
+.accordion {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.item {
+    border-bottom: 1px solid #cbd5e1;
+    margin-bottom: 10px;
+}
+
+.titulo {
+    width: 100%;
+    padding: 18px;
+    text-align: left;
+    background-color: var(--color-secundario);
+    color: var(--color-texto);
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.contenido {
+    display: none;
+    padding: 18px;
+    background-color: var(--color-fondo);
+}
+
+.contenido.abierto {
+    display: block;
+}
+
+
+/* Página de agradecimiento */
+
+.gracias {
+    text-align: center;
+    min-height: 400px;
+}
+
+.gracias h1 {
+    color: var(--color-principal);
+}
+
+
+/* Pie de página */
+
+.footer {
+    background-color: #123b68;
+    color: var(--color-blanco);
+    padding: 40px 0 15px;
+}
+
+.footer-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.footer h3 {
+    color: var(--color-blanco);
+}
+
+.footer-enlaces ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-enlaces li {
+    margin-bottom: 8px;
+}
+
+.footer a:hover {
+    color: #9ed0ff;
+}
+
+.footer-derechos {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+}
+
+
+/* Tablets */
+
+@media (min-width: 501px) {
+
+    .tarjeta {
+        width: calc(50% - 15px);
+    }
+
+    .portada img {
+        max-height: 400px;
+    }
+
+    .formulario {
+        padding: 35px;
+    }
+
+}
+
+
+/* Pantallas medianas */
+
+@media (min-width: 701px) {
+
+    .hamburguesa {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .portada {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .portada > * {
+        width: 50%;
+    }
+
+    .mision-vision {
+        flex-direction: row;
+    }
+
+    .mision,
+    .vision {
+        width: 50%;
+    }
+
+    .footer-contenido {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .footer-contenido > div {
+        width: 30%;
+    }
+
+}
+
+
+/* Computadoras */
+
+@media (min-width: 991px) {
+
+    .tarjeta {
+        width: calc(33.333% - 17px);
+    }
+
+    .portada {
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .portada h1 {
+        font-size: 45px;
+    }
+
+}
