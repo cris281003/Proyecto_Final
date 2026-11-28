@@ -133,7 +133,7 @@
 
             <article class="tarjeta">
 
-                <h3>250+</h3>
+                <h3 class="contador" data-valor="250">0+</h3>
 
                 <p>Animales rescatados</p>
 
@@ -142,7 +142,7 @@
 
             <article class="tarjeta">
 
-                <h3>180+</h3>
+                <h3 class="contador" data-valor="180">0+</h3>
 
                 <p>Adopciones exitosas</p>
 
@@ -151,7 +151,7 @@
 
             <article class="tarjeta">
 
-                <h3>45+</h3>
+                <h3 class="contador" data-valor="45">0+</h3>
 
                 <p>Voluntarios comprometidos</p>
 
@@ -160,7 +160,7 @@
 
             <article class="tarjeta">
 
-                <h3>30+</h3>
+                <h3 class="contador" data-valor="30">0+</h3>
 
                 <p>Campañas realizadas</p>
 
