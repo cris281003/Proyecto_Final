@@ -2,23 +2,43 @@
 // 1. MENÚ HAMBURGUESA
 // ==========================================
 
-const hamburguesa = document.getElementById("hamburguesa");
-const menu = document.getElementById("menu");
+document.addEventListener("DOMContentLoaded", function () {
 
-if (hamburguesa && menu) {
+    const btnMenu = document.querySelector("#btnMenu");
+    const menu = document.querySelector("#menu");
 
-    hamburguesa.addEventListener("click", function () {
+    if (btnMenu && menu) {
 
-        menu.classList.toggle("abierto");
+        btnMenu.addEventListener("click", function () {
 
-        const abierto = menu.classList.contains("abierto");
+            menu.classList.toggle("abierto");
 
-        hamburguesa.setAttribute("aria-expanded", abierto);
+            const abierto = menu.classList.contains("abierto");
 
-    });
+            btnMenu.setAttribute("aria-expanded", abierto);
 
-}
+            btnMenu.classList.toggle("activo");
 
+        });
+
+        const enlaces = menu.querySelectorAll("a");
+
+        enlaces.forEach(function (enlace) {
+
+            enlace.addEventListener("click", function () {
+
+                menu.classList.remove("abierto");
+                btnMenu.classList.remove("activo");
+
+                btnMenu.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+    }
+
+});
 
 // ==========================================
 // 2. ACORDEÓN DE PREGUNTAS FRECUENTES

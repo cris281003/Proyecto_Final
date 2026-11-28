@@ -32,7 +32,7 @@
 
             </nav>
 
-            <button class="hamburguesa" id="hamburguesa"
+            <button class="hamburguesa" id="btnMenu"
                 type="button"
                 aria-label="Abrir menú"
                 aria-expanded="false"
