@@ -1,16 +1,19 @@
-/* General */
+/* ==========================================
+   CONFIGURACIÓN GENERAL
+========================================== */
 
 * {
     box-sizing: border-box;
 }
 
 :root {
-    --color-principal: #0b5ed7;
-    --color-secundario: #dceeff;
-    --color-fondo: #f5f9ff;
-    --color-texto: #263238;
-    --color-blanco: #ffffff;
-    --color-detalle: #65a9e8;
+    --color-principal: #71866A;
+    --color-secundario: #E9E2D3;
+    --color-fondo: #FAF7F0;
+    --color-texto: #443B35;
+    --color-blanco: #FFFFFF;
+    --color-detalle: #C98262;
+    --color-oscuro: #52664D;
     --max-width: 1140px;
 }
 
@@ -50,17 +53,15 @@ h3 {
 }
 
 h2 {
-    color: var(--color-principal);
+    color: var(--color-oscuro);
     text-align: center;
     margin-bottom: 25px;
 }
 
-p {
-    margin-top: 0;
-}
 
-
-/* Contenedor */
+/* ==========================================
+   CONTENEDOR
+========================================== */
 
 .contenedor {
     width: 90%;
@@ -69,34 +70,36 @@ p {
 }
 
 
-/* Encabezado */
+/* ==========================================
+   ENCABEZADO
+========================================== */
 
 .header {
     background-color: var(--color-blanco);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     position: relative;
-    z-index: 10;
+    z-index: 100;
 }
 
 .encabezado {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 80px;
+    min-height: 85px;
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--color-principal);
-    font-size: 20px;
+    color: var(--color-oscuro);
+    font-size: 19px;
     font-weight: bold;
 }
 
 .logo img {
-    width: 50px;
-    height: 50px;
+    width: 55px;
+    height: 55px;
     object-fit: contain;
 }
 
@@ -122,7 +125,9 @@ p {
 }
 
 
-/* Botón hamburguesa */
+/* ==========================================
+   MENÚ HAMBURGUESA
+========================================== */
 
 .hamburguesa {
     background: none;
@@ -132,27 +137,28 @@ p {
     flex-direction: column;
     gap: 5px;
     padding: 10px;
+    z-index: 110;
 }
 
 .hamburguesa span {
-    width: 27px;
+    width: 28px;
     height: 3px;
-    background-color: var(--color-principal);
+    background-color: var(--color-oscuro);
     border-radius: 5px;
 }
 
 
-/* Menú móvil*/
+/* MENÚ ABIERTO */
 
 .menu.abierto {
     display: block;
     position: absolute;
-    top: 80px;
+    top: 85px;
     left: 0;
     width: 100%;
-    background-color: var(--color-blanco);
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.10);
+    background-color: var(--color-fondo);
+    padding: 25px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.10);
 }
 
 .menu.abierto ul {
@@ -162,40 +168,50 @@ p {
 }
 
 
-/* Botones */
+/* ==========================================
+   BOTONES
+========================================== */
 
 .boton {
     display: inline-block;
-    background-color: var(--color-principal);
+    background-color: var(--color-detalle);
     color: var(--color-blanco);
     padding: 12px 25px;
-    border-radius: 8px;
+    border-radius: 30px;
     font-weight: bold;
     border: none;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: 0.3s;
 }
 
 .boton:hover {
-    background-color: #084298;
+    background-color: var(--color-oscuro);
+    transform: translateY(-2px);
 }
 
 
-/* Portada */
+/* ==========================================
+   PORTADA
+========================================== */
 
 .portada {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 30px;
-    padding-top: 50px;
-    padding-bottom: 50px;
+    padding-top: 55px;
+    padding-bottom: 55px;
     background-color: var(--color-fondo);
 }
 
 .portada h1 {
-    color: var(--color-principal);
+    color: var(--color-oscuro);
     font-size: 36px;
+}
+
+.portada h2 {
+    text-align: left;
+    color: var(--color-detalle);
 }
 
 .portada p {
@@ -204,13 +220,15 @@ p {
 
 .portada img {
     width: 100%;
-    max-height: 350px;
+    max-height: 380px;
     object-fit: cover;
-    border-radius: 15px;
+    border-radius: 18px;
 }
 
 
-/* Secciones generales */
+/* ==========================================
+   SECCIONES
+========================================== */
 
 .problematica,
 .galeria,
@@ -226,8 +244,8 @@ p {
 .formulario-contacto,
 .preguntas-frecuentes,
 .gracias {
-    padding-top: 45px;
-    padding-bottom: 45px;
+    padding-top: 50px;
+    padding-bottom: 50px;
 }
 
 .problematica,
@@ -240,8 +258,8 @@ p {
 
 .invitacion {
     text-align: center;
-    background-color: var(--color-secundario);
-    padding: 50px 20px;
+    background-color: var(--color-fondo);
+    padding: 55px 20px;
 }
 
 .invitacion h2 {
@@ -249,7 +267,9 @@ p {
 }
 
 
-/* Carrusel */
+/* ==========================================
+   CARRUSEL
+========================================== */
 
 .carrusel {
     position: relative;
@@ -268,9 +288,9 @@ p {
 
 .carrusel-item img {
     width: 100%;
-    height: 300px;
+    height: 320px;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 15px;
 }
 
 .carrusel-item p {
@@ -281,12 +301,12 @@ p {
 .carrusel-siguiente {
     position: absolute;
     top: 40%;
-    background-color: var(--color-principal);
+    background-color: var(--color-oscuro);
     color: white;
     border: none;
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     font-size: 20px;
     cursor: pointer;
 }
@@ -300,19 +320,21 @@ p {
 }
 
 
-/* Misión y visión */
+/* ==========================================
+   MISIÓN Y VISIÓN
+========================================== */
 
 .mision-vision {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 25px;
 }
 
 .mision,
 .vision {
     background-color: var(--color-fondo);
     padding: 25px;
-    border-radius: 12px;
+    border-radius: 15px;
     border-left: 5px solid var(--color-principal);
 }
 
@@ -322,7 +344,9 @@ p {
 }
 
 
-/* Objetivos */
+/* ==========================================
+   OBJETIVOS
+========================================== */
 
 .objetivos ul {
     display: inline-block;
@@ -331,7 +355,9 @@ p {
 }
 
 
-/* Tarjetas */
+/* ==========================================
+   TARJETAS
+========================================== */
 
 .cards {
     display: flex;
@@ -343,9 +369,9 @@ p {
 .tarjeta {
     width: 100%;
     background-color: var(--color-blanco);
-    border-radius: 12px;
+    border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 4px 15px rgba(68, 59, 53, 0.12);
     transition: transform 0.3s;
 }
 
@@ -355,12 +381,12 @@ p {
 
 .tarjeta img {
     width: 100%;
-    height: 200px;
+    height: 210px;
     object-fit: cover;
 }
 
 .tarjeta h3 {
-    color: var(--color-principal);
+    color: var(--color-oscuro);
     padding: 0 18px;
 }
 
@@ -373,7 +399,9 @@ p {
 }
 
 
-/* Formulario */
+/* ==========================================
+   FORMULARIO
+========================================== */
 
 .formulario-contacto {
     max-width: 750px;
@@ -381,8 +409,8 @@ p {
 
 .formulario {
     background-color: var(--color-fondo);
-    padding: 25px;
-    border-radius: 12px;
+    padding: 30px;
+    border-radius: 15px;
 }
 
 .campo {
@@ -400,10 +428,17 @@ p {
 .campo select,
 .campo textarea {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #b8c8d8;
-    border-radius: 6px;
+    padding: 13px;
+    border: 1px solid #C9C0B3;
+    border-radius: 8px;
     font-size: 15px;
+    background-color: white;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: 2px solid var(--color-principal);
 }
 
 .campo textarea {
@@ -415,7 +450,9 @@ p {
 }
 
 
-/* Preguntas frecuentes */
+/* ==========================================
+   ACORDEÓN
+========================================== */
 
 .accordion {
     max-width: 800px;
@@ -423,7 +460,7 @@ p {
 }
 
 .item {
-    border-bottom: 1px solid #cbd5e1;
+    border-bottom: 1px solid var(--color-secundario);
     margin-bottom: 10px;
 }
 
@@ -431,7 +468,7 @@ p {
     width: 100%;
     padding: 18px;
     text-align: left;
-    background-color: var(--color-secundario);
+    background-color: var(--color-fondo);
     color: var(--color-texto);
     border: none;
     cursor: pointer;
@@ -439,10 +476,14 @@ p {
     font-weight: bold;
 }
 
+.titulo:hover {
+    background-color: var(--color-secundario);
+}
+
 .contenido {
     display: none;
     padding: 18px;
-    background-color: var(--color-fondo);
+    background-color: white;
 }
 
 .contenido.abierto {
@@ -450,7 +491,9 @@ p {
 }
 
 
-/* Página de agradecimiento */
+/* ==========================================
+   AGRADECIMIENTO
+========================================== */
 
 .gracias {
     text-align: center;
@@ -458,16 +501,18 @@ p {
 }
 
 .gracias h1 {
-    color: var(--color-principal);
+    color: var(--color-oscuro);
 }
 
 
-/* Pie de página */
+/* ==========================================
+   PIE DE PÁGINA
+========================================== */
 
 .footer {
-    background-color: #123b68;
+    background-color: var(--color-oscuro);
     color: var(--color-blanco);
-    padding: 40px 0 15px;
+    padding: 45px 0 15px;
 }
 
 .footer-contenido {
@@ -490,7 +535,7 @@ p {
 }
 
 .footer a:hover {
-    color: #9ed0ff;
+    color: #E9C9A8;
 }
 
 .footer-derechos {
@@ -501,7 +546,9 @@ p {
 }
 
 
-/* Tablets */
+/* ==========================================
+   TABLETAS: 501 PX
+========================================== */
 
 @media (min-width: 501px) {
 
@@ -520,7 +567,9 @@ p {
 }
 
 
-/* Pantallas medianas */
+/* ==========================================
+   PANTALLAS MEDIANAS: 701 PX
+========================================== */
 
 @media (min-width: 701px) {
 
@@ -562,7 +611,9 @@ p {
 }
 
 
-/* Computadoras */
+/* ==========================================
+   COMPUTADORAS: 991 PX
+========================================== */
 
 @media (min-width: 991px) {
 
@@ -571,8 +622,8 @@ p {
     }
 
     .portada {
-        padding-top: 70px;
-        padding-bottom: 70px;
+        padding-top: 75px;
+        padding-bottom: 75px;
     }
 
     .portada h1 {

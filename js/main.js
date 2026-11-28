@@ -1,8 +1,9 @@
-
+// ==========================================
 // 1. MENÚ HAMBURGUESA
+// ==========================================
 
-const hamburguesa = document.querySelector("#hamburguesa");
-const menu = document.querySelector("#menu");
+const hamburguesa = document.getElementById("hamburguesa");
+const menu = document.getElementById("menu");
 
 if (hamburguesa && menu) {
 
@@ -10,18 +11,18 @@ if (hamburguesa && menu) {
 
         menu.classList.toggle("abierto");
 
-        const menuAbierto = menu.classList.contains("abierto");
+        const abierto = menu.classList.contains("abierto");
 
-        hamburguesa.setAttribute("aria-expanded", menuAbierto);
+        hamburguesa.setAttribute("aria-expanded", abierto);
 
     });
 
 }
 
 
-
-// 2. PREGUNTAS FRECUENTES (ACORDEÓN)
-
+// ==========================================
+// 2. ACORDEÓN DE PREGUNTAS FRECUENTES
+// ==========================================
 
 const preguntas = document.querySelectorAll(".titulo");
 
@@ -38,9 +39,9 @@ preguntas.forEach(function (pregunta) {
 });
 
 
-
+// ==========================================
 // 3. TARJETAS DE SERVICIOS
-
+// ==========================================
 
 const contenedor = document.querySelector("#cards");
 
@@ -49,43 +50,37 @@ const servicios = [
     {
         titulo: "Adopción de perros",
         descripcion: "Dale un hogar lleno de amor a un perro que necesita una familia.",
-        img: "./img/perroadopcion.jpg",
-        ayuda: "Adopción"
+        img: "./img/perroadopcion.jpg"
     },
 
     {
         titulo: "Adopción de gatos",
         descripcion: "Conoce nuestros gatos rescatados y encuentra a tu nuevo compañero.",
-        img: "./img/gatoadopcion.jpg",
-        ayuda: "Adopción"
+        img: "./img/gatoadopcion.jpg"
     },
 
     {
         titulo: "Voluntariado",
         descripcion: "Dedica parte de tu tiempo a colaborar con el cuidado de nuestros animales.",
-        img: "./img/voluntariado.jpg",
-        ayuda: "Voluntariado"
+        img: "./img/voluntariado.jpg"
     },
 
     {
         titulo: "Donaciones económicas",
         descripcion: "Tu aporte nos permite cubrir gastos veterinarios y necesidades del refugio.",
-        img: "./img/donaciones.jpg",
-        ayuda: "Donación"
+        img: "./img/donaciones.jpeg"
     },
 
     {
         titulo: "Donaciones de alimentos",
         descripcion: "Colabora con alimento para nuestros perros y gatos rescatados.",
-        img: "./img/alimentos.jpg",
-        ayuda: "Donación"
+        img: "./img/alimentos.jpg"
     },
 
     {
         titulo: "Hogares temporales",
         descripcion: "Ofrece un espacio seguro mientras nuestros animales encuentran una familia definitiva.",
-        img: "./img/hogartemporal.jpg",
-        ayuda: "Hogar temporal"
+        img: "./img/hogartemporal.jpg"
     }
 
 ];
@@ -99,6 +94,7 @@ if (contenedor) {
         tarjeta.classList.add("tarjeta");
 
         tarjeta.innerHTML = `
+
             <img src="${servicio.img}" alt="${servicio.titulo}">
 
             <h3>${servicio.titulo}</h3>
@@ -108,6 +104,7 @@ if (contenedor) {
             <a href="contacto.php" class="boton">
                 Quiero colaborar
             </a>
+
         `;
 
         contenedor.appendChild(tarjeta);
@@ -117,12 +114,14 @@ if (contenedor) {
 }
 
 
-
+// ==========================================
 // 4. CARRUSEL DE IMÁGENES
-
+// ==========================================
 
 const elementosCarrusel = document.querySelectorAll(".carrusel-item");
+
 const botonAnterior = document.querySelector("#anterior");
+
 const botonSiguiente = document.querySelector("#siguiente");
 
 let indiceActual = 0;
@@ -150,7 +149,9 @@ if (elementosCarrusel.length > 0) {
             indiceActual++;
 
             if (indiceActual >= elementosCarrusel.length) {
+
                 indiceActual = 0;
+
             }
 
             mostrarImagen(indiceActual);
@@ -166,7 +167,9 @@ if (elementosCarrusel.length > 0) {
             indiceActual--;
 
             if (indiceActual < 0) {
+
                 indiceActual = elementosCarrusel.length - 1;
+
             }
 
             mostrarImagen(indiceActual);
@@ -178,12 +181,13 @@ if (elementosCarrusel.length > 0) {
 }
 
 
-
-// INTERSECTION OBSERVER (Nuevo)
+// ==========================================
+// 5. INTERSECTION OBSERVER
+// ==========================================
 
 const contadores = document.querySelectorAll(".contador");
 
-if (contadores.length > 0) {
+if (contadores.length > 0 && "IntersectionObserver" in window) {
 
     const observador = new IntersectionObserver(function (entradas, observador) {
 
